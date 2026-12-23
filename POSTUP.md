@@ -30,3 +30,4 @@ Krok 9 – připraven zdroj iOS zkratky v ios/Minutka.plist. Jedna akce, převod
 
 Krok 10 – stránka mobil.html#pripravit pomůže majiteli vytvořit zkratku na iPhonu a vygenerovat odkaz pro rodinu. Na přání uživatele se ke zpracování zkratky nepoužívá externí podpisová služba. Web nepřenáší vložený odkaz na vlastní server. Bez potvrzené zkratky na iPhonu běží minutka v aplikaci. Android APK zůstává stejné.
 Ověřeno 17/17 testů, mobilní náhled, lokální test se zkušebním ID a zobrazení odkazu pro příjemce. Skutečný iCloud odkaz vytvoří majitel v iPhonu, import a zvonění na telefonu nebyly ověřeny.
+Krok 11 – samostatné místní QR kódy pro iPhone (mobil.html#iphone bez osobní zkratky) a Android (nejnovější APK). Zkontrolovány matice uložených PNG a náhledy, všech 17 testů prošlo. Bez nového zveřejnění.
