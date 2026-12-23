@@ -1,0 +1,7 @@
+.signing/
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.apk
+node_modules/

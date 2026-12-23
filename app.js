@@ -1,5 +1,5 @@
 import {foods,groups,basics} from './food.js'
-import {match,recipes,norm,defaults,qty,findFood,fits} from './core.js'
+import {match,recipes,norm,levels,defaults,qty,findFood,fits} from './core.js'
 import {plate,icon} from './art.js'
 import {duration,remaining,ring,shortcutName,shortcutURL,validMinutes} from './timer.js'
 const $=id=>document.getElementById(id)
@@ -28,7 +28,7 @@ const picked=()=>s.chosen.length>0
 const btn=(act,label,cls='',attrs='')=>`<button data-act="${act}" class="${cls}" ${attrs}>${label}</button>`
 const empty=t=>`<p class="empty">${t}</p>`
 const heart=id=>btn('fav:'+id,icon('heart'),'icon heart '+(s.fav.includes(id)?'loved':''),`aria-label="Oblíbené" aria-pressed="${s.fav.includes(id)}"`)
-const card=r=>`<article>${btn('recipe:'+r.id,plate(r)+`<span><strong>${r.name}</strong><span class="meta">${icon('time')}${r.time} min <i></i>${icon('level')}${r.easy?'Snadné':'Střední'}${r.vegan?'<b title="Veganské" aria-label="Veganské">'+icon('leaf')+'</b>':''}</span>${picked()&&r.missing.length?'<em>Chybí '+r.missing.map(f=>f.name.toLowerCase()).join(', ')+'</em>':''}</span>`,'card')}${heart(r.id)}</article>`
+const card=r=>`<article>${btn('recipe:'+r.id,plate(r)+`<span><strong>${r.name}</strong><span class="meta">${icon('time')}${r.time} min <i></i>${icon('level')}${levels[r.level]}${r.vegan?'<b title="Veganské" aria-label="Veganské">'+icon('leaf')+'</b>':''}</span>${picked()&&r.missing.length?'<em>Chybí '+r.missing.map(f=>f.name.toLowerCase()).join(', ')+'</em>':''}</span>`,'card')}${heart(r.id)}</article>`
 function nav(){
  $('nav').innerHTML=[['home','Vaření'],['heart','Oblíbené'],['bag','Nákup']].map(([key,title])=>btn(key,icon(key)+title+(key==='bag'&&s.list.some(x=>!x.done)?'<sup>'+s.list.filter(x=>!x.done).length+'</sup>':''),page===key?'active':'')).join('')
  document.documentElement.dataset.theme=s.theme
@@ -52,7 +52,7 @@ function grid(){
 }
 function results(){
  const rs=available(),now=rs.filter(r=>!r.missing.length),near=rs.filter(r=>[1,2].includes(r.missing.length))
- const n=+!!filter.time+ +!!filter.level+ +filter.noSub+ +filter.vegan+filter.avoid.length
+ const n=+!!filter.time+ +!!filter.level+ +filter.sauce+ +filter.noSub+ +filter.vegan+filter.avoid.length
  const section=(title,items)=>`<h3>${title} <small>${items.length}</small></h3>${items.map(card).join('')}`
  $('results').innerHTML=`<div class="row"><h2>Recepty</h2>${btn('filters',icon('filter')+'Filtry'+(n?' ('+n+')':''),n?'selected outline':'outline')}</div>`+
  (picked()?section('Můžeš vařit hned',now)+(!now.length?empty('Zatím žádná shoda. Přidej další suroviny nebo uprav filtry.'):'')+section('Chybí 1 až 2 věci',near):
@@ -94,15 +94,15 @@ modal.onclose=()=>document.body.append($('toast'))
 function filters(){
  const check=(id,label,val)=>`<label><input type="checkbox" name="${id}" ${val?'checked':''}>${label}</label>`
  const select=(key,label,options)=>`<label>${label}<select name="${key}">${Object.entries(options).map(([v,t])=>`<option value="${v}" ${filter[key]==v?'selected':''}>${t}</option>`).join('')}</select></label>`
- openModal('Filtry',`<form id="filters">${select('time','Čas',{0:'Bez omezení',15:'Do 15 min',20:'Do 20 min',30:'Do 30 min',40:'Do 40 min',60:'Do 60 min'})}
- ${select('level','Obtížnost',{'':'Všechny',easy:'Snadné',mid:'Střední'})}
- ${check('vegan','Pouze veganské',filter.vegan)}${check('noSub','Bez náhražek',filter.noSub)}
+ openModal('Filtry',`<form id="filters">${select('time','Čas',{0:'Bez omezení',15:'Do 15 min',20:'Do 20 min',30:'Do 30 min',40:'Do 40 min',60:'Do 60 min',90:'Do 90 min'})}
+ ${select('level','Obtížnost',{'':'Všechny',...levels})}
+ ${check('vegan','Pouze veganské',filter.vegan)}${check('noSub','Bez náhražek',filter.noSub)}${check('sauce','Jídla s omáčkou',filter.sauce)}
  <h3>Vyloučit alergeny</h3><div class="checks">${[...new Set(recipes.flatMap(r=>r.allergens))].sort().map(a=>check(a,a,filter.avoid.includes(a))).join('')}</div>
  <p class="notice">Alergeny jsou orientační. Ověř složení na obalu i u záměn.</p><div class="row">${btn('reset','Zrušit filtry','link','type="button"')}<button class="primary">Použít filtry</button></div></form>`)
  $('filters').onsubmit=e=>{
   e.preventDefault()
   const d=new FormData(e.target)
-  filter={time:+d.get('time'),level:d.get('level'),vegan:d.has('vegan'),noSub:d.has('noSub'),avoid:[...d.keys()].filter(k=>!Object.hasOwn(defaults,k))}
+  filter={time:+d.get('time'),level:d.get('level'),vegan:d.has('vegan'),sauce:d.has('sauce'),noSub:d.has('noSub'),avoid:[...d.keys()].filter(k=>!Object.hasOwn(defaults,k))}
   modal.close();results()
  }
 }
@@ -112,7 +112,7 @@ function portions(){
 }
 function detail(r){
  current=r;servings=2
- openModal(r.name,`<div class="row"><p>${r.time} min · ${r.easy?'Snadné':'Střední'}${r.vegan?' · Veganské':''}</p><div id="fav">${heart(r.id)}</div></div>
+ openModal(r.name,`<div class="row"><p>${r.time} min · ${levels[r.level]}${r.vegan?' · Veganské':''}</p><div id="fav">${heart(r.id)}</div></div>
  <div class="row"><h3>Porce</h3><div class="stepper">${btn('minus','−','icon','aria-label="Ubrat porci"')}<b id="portions"></b>${btn('plus','+','icon','aria-label="Přidat porci"')}</div></div>
  <ul id="ingredients"></ul>
  ${r.missing.length?btn('add',icon('bag')+'Na nákup přidat chybějící ('+r.missing.length+')','outline wide'):'Vše máš doma.'}

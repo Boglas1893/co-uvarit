@@ -106,3 +106,30 @@ bas|Bazalka|g|🌿
 dill|Kopr|g|🌿
 cin|Skořice|lžičky|🪵
 oreg|Oregano|lžičky|🌿`)
+add(0,`
+cel|Celer bulvový|g|🥬|celer
+pars|Kořen petržele|g|🥕
+pick|Kyselé okurky|g|🥒|hořčice
+pump|Dýně hokkaido|g|🎃
+parsley|Petrželová nať|g|🌿`)
+add(1,`
+las|Lasagne bez vajec|g|🍝|lepek
+coarse|Hrubá mouka|g|🌾|lepek
+dum|Houskový knedlík|g|🥖|lepek,vejce,mléko`)
+add(2,`
+ric|Ricotta|g|🥣|mléko
+sour|Zakysaná smetana|g|🥣|mléko`)
+add(6,`
+paste|Rajčatový protlak|g|🥫
+cran|Brusinky zavařené|g|🫙
+cas|Kešu|g|🥜|skořápkové plody
+dried|Sušené hříbky|g|🍄
+starch|Kukuřičný škrob|g|🌽`)
+add(7,`
+bay|Bobkový list|ks|🍃
+allspice|Nové koření|kuličky|🟤
+thy|Tymián|lžičky|🌿
+nutmeg|Muškátový oříšek|špetky|🌰
+chili|Chilli vločky|špetky|🌶️
+sage|Šalvěj|lístky|🌿`)
+add(5,'apr|Sušené meruňky|g|🍑|siřičitany')
