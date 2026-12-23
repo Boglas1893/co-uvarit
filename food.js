@@ -57,3 +57,52 @@ oil|Olej|ml|🫗
 water|Voda|ml|💧
 mar|Majoránka|lžičky|🌿
 red|Sladká paprika|lžičky|🌶️||mletá paprika`)
+add(0,`
+cab|Bílé zelí|g|🥬
+kraut|Kysané zelí|g|🥬
+cuc|Okurka|g|🥒
+corn|Kukuřice z konzervy|g|🌽
+green|Mražený hrášek|g|🫛
+caul|Květák|g|🥦
+aub|Lilek|g|🍆
+lett|Listový salát|g|🥬
+beet|Vařená řepa|g|🫜
+leek|Pórek|g|🥬
+ging|Zázvor|g|🫚`)
+add(1,`
+wrap|Tortilly|ks|🫓|lepek|tortilla
+bun|Housky|ks|🥯|lepek|houska bulky
+cous|Kuskus|g|🌾|lepek
+nood|Rýžové nudle|g|🍜
+crumb|Strouhanka|g|🍞|lepek
+oat|Ovesné vločky|g|🌾|lepek
+gnoc|Bramborové noky|g|🥔|lepek|gnocchi bez vajec
+buck|Pohanka|g|🌾
+puff|Listové těsto s máslem|g|🥐|lepek,mléko`)
+add(2,`
+yog|Bílý jogurt|g|🥣|mléko
+cream|Smetana|ml|🥛|mléko
+curd|Tvaroh|g|🥣|mléko
+moz|Mozzarella|g|🧀|mléko
+feta|Balkánský sýr|g|🧀|mléko|feta`)
+add(5,`
+lem|Citron|ks|🍋||citrón
+ban|Banán|ks|🍌
+berry|Jahody|g|🍓`)
+add(6,`
+coco|Kokosové mléko|ml|🥥
+nut|Vlašské ořechy|g|🌰|skořápkové plody
+pb|Arašídové máslo|g|🥜|arašídy
+tah|Tahini|g|🫙|sezam
+must|Hořčice|g|🫙|hořčice
+sugar|Cukr|g|🍬
+vin|Ocet|ml|🍶
+jam|Džem|g|🍓||marmeláda`)
+add(7,`
+curry|Kari koření|lžičky|🟡|hořčice
+cum|Římský kmín|lžičky|🌿
+km|Kmín|lžičky|🌿
+bas|Bazalka|g|🌿
+dill|Kopr|g|🌿
+cin|Skořice|lžičky|🪵
+oreg|Oregano|lžičky|🌿`)

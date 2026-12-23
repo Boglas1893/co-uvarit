@@ -3,3 +3,4 @@
 2. Další krok – funkce a vzhled, pak doplnit 60 receptů, offline a nasazení. Uživatel schválil veřejné GitHub Pages na Boglas1893/co-uvarit.
 Kontrola kroku 1 – 3 ze 3 testů prošly.
 Krok 2 – funkce a vzhled hotové. 6/6 testů, kontrola ve vestavěném prohlížeči na počítači i při šířce 390 px, tmavý režim a detail receptu. Náhled funguje přes node server.js 4789. Další krok – 50 receptů.
+Krok 3 – šest testů prošlo. 60 receptů, 56 do 40 minut, 21 s náhražkami, 31 veganských při použití veganských výrobků. Další krok – offline a ikony.
