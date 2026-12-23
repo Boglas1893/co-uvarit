@@ -20,3 +20,9 @@ Krok 4 – 8/8 testů. Ověřeno ve vestavěném prohlížeči po vypnutí serve
 Oprava aktualizací – cache v3 načítá soubory pod verzovanou adresou a obchází starou HTTP paměť. Test na obnovu offline dat prošel spolu s ostatními (11/11).
 Krok 6 – 75 receptů, z toho 26 s náhražkami, 32 s omáčkou, 10 náročných. Filtr na omáčky a obtížnost. Všech 11 testů prošlo. Další krok – předání časů do Hodin a Android APK.
 Krok 7 – odkazy na časy v receptech, Zkratky pro iPhone, offline verze pro Android se SET_TIMER. 14 testů prošlo, Android je zatím prověřen staticky. Další krok – ověřit sestavení přes GitHub Actions, podpis a stažení APK. Soukromá složka .signing se nesmí publikovat. Při další aktualizaci APK zvýšit android:versionCode.
+
+## Krok 8 – vydáno
+- GitHub Actions https://github.com/Boglas1893/co-uvarit/actions/runs/51327923817 dokončil kompilaci, kontrolu podpisu a vydání. Stažené APK odpovídá souboru s kontrolním součtem a obsahuje data, moduly, manifest i classes.dex.
+- Android https://github.com/Boglas1893/co-uvarit/releases/latest/download/Co-uvarit.apk (Android 8+ s aktuálním WebView). Samostatné úložiště, bez přenosu dat z webu. Pro nové vydání zvýšit versionCode v android/AndroidManifest.xml. Pouhé změny na webu stávající APK neaktualizují.
+- Web https://boglas1893.github.io/co-uvarit/ ověřen po opětovném načtení, všech 15 veřejných souborů odpovídá. Zkontrolovány filtry Omáčky a Náročné dohromady (10 výsledků), spuštění 35 minut z postupu svíčkové a ukončení časovače.
+- Na iPhonu se jednou vytváří zkratka Co uvařit minutka. Skutečné předání časů do Hodin, zvonění při zamčení a instalace na telefonech zůstávají neověřené.
