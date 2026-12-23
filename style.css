@@ -64,6 +64,10 @@ label{cursor:pointer}
 #results{scroll-margin:15px;min-width:0;padding:4px 0}
 #results h2{font-size:30px}
 #results h3{margin:17px 0 12px}
+.resultHead{flex-wrap:wrap;gap:7px}
+.resultHead h2{margin-right:auto}
+.resultHead .outline{padding:0 12px;gap:6px;min-height:44px}
+@media(max-width:380px){.resultHead .outline{padding:0 9px}.resultHead .outline svg{width:16px}}
 article{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:20px;align-items:center;margin-bottom:12px;padding:11px;gap:4px;box-shadow:var(--shadow)}
 .card{flex:1;text-align:left;justify-content:flex-start;gap:18px;line-height:1.3;min-width:0}
 .card strong{font-size:18px;letter-spacing:-.35px}

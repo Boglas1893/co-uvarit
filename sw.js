@@ -1,6 +1,6 @@
-const cacheName='co-uvarit-v5'
+const cacheName='co-uvarit-v6'
 const files=['./','./index.html','./style.css','./app.js','./core.js','./recipes.js','./food.js','./art.js','./hero.svg','./manifest.webmanifest','./icon192.png','./icon512.png','./apple.png']
-files.push('./timer.js','./mobil.png','./mobil.html','./mobil.js')
+files.push('./timer.js','./mobil.png','./mobil.html','./mobil.js','./dinners.js')
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(cacheName)

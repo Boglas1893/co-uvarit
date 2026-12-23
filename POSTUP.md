@@ -31,3 +31,6 @@ Krok 9 – připraven zdroj iOS zkratky v ios/Minutka.plist. Jedna akce, převod
 Krok 10 – stránka mobil.html#pripravit pomůže majiteli vytvořit zkratku na iPhonu a vygenerovat odkaz pro rodinu. Na přání uživatele se ke zpracování zkratky nepoužívá externí podpisová služba. Web nepřenáší vložený odkaz na vlastní server. Bez potvrzené zkratky na iPhonu běží minutka v aplikaci. Android APK zůstává stejné.
 Ověřeno 17/17 testů, mobilní náhled, lokální test se zkušebním ID a zobrazení odkazu pro příjemce. Skutečný iCloud odkaz vytvoří majitel v iPhonu, import a zvonění na telefonu nebyly ověřeny.
 Krok 11 – samostatné místní QR kódy pro iPhone (mobil.html#iphone bez osobní zkratky) a Android (nejnovější APK). Zkontrolovány matice uložených PNG a náhledy, všech 17 testů prošlo. Bez nového zveřejnění.
+
+Krok 12 – 30 nových večeří v dinners.js, celkem 105 jídel. Nový výběr Večeře kombinuje suroviny a ostatní filtry, bez výběru řadí podle času. Z novinek je 24 do 30 minut, 13 veganských a 10 s náhražkami. Původní čísla receptů zůstala zachována. Další recepty přidávat na konec, neměnit pořadí ani délku původní sady v recipes.js kvůli oblíbeným.
+Kontrola 20/20 testů, ruční vizuální kontrola náhledu v Edge při šířce 375 px. Vestavěný prohlížeč nebyl dostupný. Změny pro offline v6, Android 1.1 (2). Schváleno vydání webu i APK včetně dříve připravených QR kódů.

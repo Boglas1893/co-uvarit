@@ -16,7 +16,7 @@ test('Kombinace filtrů',()=>{
  assert.ok(filtered({level:'mid'}).every(r=>r.level==='mid'))
  assert.ok(filtered({level:'hard',sauce:true}).length>=8)
  assert.ok(filtered({sauce:true}).every(r=>r.sauce))
- assert.ok(recipes.slice(60).every(r=>r.sauce&&r.steps.length>=4))
+ assert.ok(recipes.slice(60,75).every(r=>r.sauce&&r.steps.length>=4))
 })
 test('Výsledky, porce a ilustrace',()=>{
  assert.equal(match(['pot','car'])[0].missing.length,1)

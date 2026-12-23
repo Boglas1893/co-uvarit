@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {recipes,norm,match} from '../core.js'
 import {foods} from '../food.js'
 test('Úplnost a jedinečnost receptů',()=>{
- assert.equal(recipes.length,75)
+ assert.equal(recipes.length,105)
  assert.ok(recipes.filter(r=>r.sub).length>=recipes.length/3)
  for(const f of Object.values(foods))assert.ok(recipes.some(r=>r.parts.some(p=>p.id===f.id)),f.name)
  const titles=new Set(), sets=new Set()

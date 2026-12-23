@@ -133,3 +133,13 @@ nutmeg|Muškátový oříšek|špetky|🌰
 chili|Chilli vločky|špetky|🌶️
 sage|Šalvěj|lístky|🌿`)
 add(5,'apr|Sušené meruňky|g|🍑|siřičitany')
+add(0,'sweetpot|Batáty|g|🍠||sladké brambory batát')
+add(1,`
+bulgur|Bulgur|g|🌾|lepek
+pita|Pita chléb|ks|🫓|lepek|pita placky`)
+add(4,'brown|Hnědá čočka z konzervy|g|🫘||vařená čočka')
+add(5,'lime|Limetka|ks|🍋||limeta')
+add(6,'sesame|Sezamová semínka|g|🌾|sezam')
+add(7,`
+mint|Máta|g|🌿
+chives|Pažitka|g|🌿||šnytlík`)
