@@ -19,3 +19,4 @@ Krok 4 – 8/8 testů. Ověřeno ve vestavěném prohlížeči po vypnutí serve
 - 11/11 testů. Ve vestavěném prohlížeči byl ověřen konec minutového odpočtu i po zavření detailu receptu. Skutečné zvonění na telefonech, spuštění zkratky a instalace na fyzických zařízeních nejsou ověřené.
 Oprava aktualizací – cache v3 načítá soubory pod verzovanou adresou a obchází starou HTTP paměť. Test na obnovu offline dat prošel spolu s ostatními (11/11).
 Krok 6 – 75 receptů, z toho 26 s náhražkami, 32 s omáčkou, 10 náročných. Filtr na omáčky a obtížnost. Všech 11 testů prošlo. Další krok – předání časů do Hodin a Android APK.
+Krok 7 – odkazy na časy v receptech, Zkratky pro iPhone, offline verze pro Android se SET_TIMER. 14 testů prošlo, Android je zatím prověřen staticky. Další krok – ověřit sestavení přes GitHub Actions, podpis a stažení APK. Soukromá složka .signing se nesmí publikovat. Při další aktualizaci APK zvýšit android:versionCode.

@@ -1,5 +1,16 @@
 export const shortcutName='Co uvařit minutka'
 export const validMinutes=n=>Number.isInteger(n)&&n>=1&&n<=240
+export function stepMinutes(step){
+ const result=[]
+ for(const m of step.matchAll(/\b(\d+)(?: až (\d+))? minut(?:y|u|ě|ách)?\b/gu)){
+  if(validMinutes(+m[1]))result.push(+m[1])
+ }
+ return [...new Set(result)]
+}
+export function phoneURL(n,native){
+ if(!validMinutes(n))return ''
+ return native?'couvarit://timer/'+n:shortcutURL(n)
+}
 export function shortcutURL(n){
  if(!validMinutes(n))return ''
  return 'shortcuts://run-shortcut?name='+encodeURIComponent(shortcutName)+'&input=text&text='+n

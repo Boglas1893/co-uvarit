@@ -1,7 +1,10 @@
 import {foods,groups,basics} from './food.js'
 import {match,recipes,norm,levels,defaults,qty,findFood,fits} from './core.js'
 import {plate,icon} from './art.js'
-import {duration,remaining,ring,shortcutName,shortcutURL,validMinutes} from './timer.js'
+import {duration,remaining,ring,shortcutName,phoneURL,validMinutes,stepMinutes} from './timer.js'
+const native=location.origin==='https://appassets.androidplatform.net'
+const iphone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+const apk='https://github.com/Boglas1893/co-uvarit/releases/latest/download/Co-uvarit.apk'
 const $=id=>document.getElementById(id)
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const state={chosen:[],custom:[],fav:[],list:[],base:true,theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
@@ -110,22 +113,32 @@ function portions(){
  $('portions').textContent=servings
  $('ingredients').innerHTML=current.parts.map(f=>`<li class="${current.missing.includes(f)?'lack':''}">${f.name}<strong>${qty(f,servings)}</strong></li>`).join('')
 }
+function stepText(t){
+ const links=stepMinutes(t).map(n=>{
+  const label=icon('time')+n+' min'
+  if(native||iphone)return `<a class="stepTime" href="${phoneURL(n,native)}" aria-label="Spustit v Hodinách na ${n} min">${label}</a>`
+  return btn('step:'+n,label,'stepTime','aria-label="Spustit tady na '+n+' min"')
+ })
+ return '<li>'+t+(links.length?'<div class="times">'+links.join('')+'</div>':'')+'</li>'
+}
 function detail(r){
  current=r;servings=2
  openModal(r.name,`<div class="row"><p>${r.time} min · ${levels[r.level]}${r.vegan?' · Veganské':''}</p><div id="fav">${heart(r.id)}</div></div>
  <div class="row"><h3>Porce</h3><div class="stepper">${btn('minus','−','icon','aria-label="Ubrat porci"')}<b id="portions"></b>${btn('plus','+','icon','aria-label="Přidat porci"')}</div></div>
  <ul id="ingredients"></ul>
  ${r.missing.length?btn('add',icon('bag')+'Na nákup přidat chybějící ('+r.missing.length+')','outline wide'):'Vše máš doma.'}
- <h3>Postup</h3><ol>${r.steps.map(t=>'<li>'+t+'</li>').join('')}</ol>
+ <h3>Postup</h3>
+ ${iphone?'<details class="setup"><summary>iPhone · nastavit Hodiny jednou</summary><ol><li>Otevři Zkratky a klepni na +.</li><li>Přidej akci pro spuštění časovače v Hodinách. Podrž počet minut a vyber proměnnou <b>Vstup zkratky</b>. Jednotku nech v minutách.</li><li>Pojmenuj zkratku přesně <b>'+shortcutName+'</b> a ulož ji.</li><li>Vrať se k receptu a klepni na čas u kroku. Případné otevření Zkratek potvrď.</li></ol></details>':''}
+ <p class="notice">${native||iphone?'Klepni na čas u kroku pro spuštění v Hodinách'+(iphone?' přes nastavenou zkratku':'')+'. Před zamčením ověř, že odpočet běží.':'Klepnutím na čas spustíš odpočet v této aplikaci.'}</p>
+ <ol>${r.steps.map(stepText).join('')}</ol>
  <section class="clock"><h3>Časovač</h3>
- <div class="timer"><label>Minuty <input id="minutes" inputmode="numeric" type="number" min="1" max="240" value="${timer?.minutes||r.steps.join(' ').match(/(\d+) minut/)?.[1]||5}"></label>${btn('timer','Spustit tady','outline')}</div>
+ <div class="timer"><label>Minuty <input id="minutes" inputmode="numeric" type="number" min="1" max="240" value="${timer?.minutes||stepMinutes(r.steps.join(' '))[0]||5}"></label>${btn('timer','Spustit tady','outline')}</div>
+ ${native||iphone?'<a id="shortcut" class="phoneBtn primary">Spustit v Hodinách</a>':''}
  <p id="clockInfo" class="notice"></p>
  <details><summary>Chci zamknout telefon</summary>
+ ${native||iphone?'<p>Použij „Spustit v Hodinách“. Pokud se odpočet nespustí, postupuj ručně.</p>':'<p>Na Androidu umí <a href="'+apk+'">verze APK</a> spustit Hodiny klepnutím na čas. Na iPhonu nejdřív nastav zkratku v receptu.</p>'}
  <p>Otevři v telefonu <b>Hodiny</b>, nastav časovač na <b id="phoneTime"></b>, vyber zvuk a spusť ho. Před zamčením ověř, že běží.</p>
  <p class="notice">Odpočet v Hodinách musíš spustit zvlášť. Tlačítko „Spustit tady“ ho nezapíná.</p>
- <details><summary>iPhone se Zkratkami</summary>
- <p>Volitelně si v aplikaci Zkratky vytvoř zkratku <b>${shortcutName}</b>. Přidej akci pro spuštění časovače. Jako počet minut vyber proměnnou <b>Vstup zkratky</b>.</p>
- <a id="shortcut">Spustit přes Zkratky</a><p class="notice">Odkaz předá počet minut tvé zkratce. Pokud se neotevře, použij Hodiny ručně.</p></details>
  </details></section>
  <h3>Čím nahradit</h3><p>${r.swap}</p>
  <p class="notice">Orientační alergeny – ${r.allergens.join(', ')||'žádné uvedené'}. Zkontroluj složení na obalu i u záměn. ${r.sub?'U rostlinných náhražek dodrž návod výrobce. ':''}${r.parts.some(f=>['che','feta','moz'].includes(f.id))?'Vyber sýr s mikrobiálním nebo rostlinným syřidlem.':''}</p>`)
@@ -136,8 +149,9 @@ function phoneTime(){
  const n=+$('minutes').value
  $('phoneTime').textContent=validMinutes(n)?n+' min':'1 až 240 minut'
  const link=$('shortcut')
+ if(!link)return
  link.hidden=!validMinutes(n)
- if(!link.hidden)link.href=shortcutURL(n)
+ if(!link.hidden)link.href=phoneURL(n,native)
 }
 function setTimer(value){
  timer=value
@@ -226,6 +240,12 @@ document.addEventListener('click',e=>{
   if(timer)detail(matches().find(r=>r.id===timer.recipe))
   else $('running').hidden=true
   break
+ case 'step':
+  if(timer)return toast('Jeden odpočet už běží. Nejdřív ho zastav.')
+  $('minutes').value=k;phoneTime()
+  document.querySelector('[data-act=timer]').click()
+  toast('Odpočet spuštěn na '+k+' min')
+  break
  case 'timer':
   if(timer){setTimer(null);$('running').hidden=true}
   else{
@@ -255,7 +275,10 @@ function jump(){
 }
 window.addEventListener('scroll',jump,{passive:true})
 new ResizeObserver(jump).observe($('home'))
-if('serviceWorker' in navigator){
+if(native){
+ $('offline').textContent='Android · Recepty dostupné offline'
+ document.querySelector('footer [data-act=help]').hidden=true
+}else if('serviceWorker' in navigator){
  $('offline').textContent='Příprava offline…'
  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
  .then(()=>$('offline').textContent='Připraveno offline')

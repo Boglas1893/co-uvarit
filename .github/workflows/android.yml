@@ -1,0 +1,46 @@
+name: Android APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android.yml'
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Testy a sestavení
+        run: |
+          node --test tests/*.test.js
+          bash android/build.sh
+      - name: Podpis a kontrola
+        working-directory: ${{ runner.temp }}/kitchen
+        env:
+          STORE: ${{ secrets.ANDROID_P12 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_P12_PASS }}
+        run: |
+          set -eu
+          umask 077
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          printf '%s' "$STORE" | base64 -d > android.p12
+          "$tools/apksigner" sign --ks android.p12 --ks-type PKCS12 --ks-pass env:STORE_PASSWORD --key-pass env:STORE_PASSWORD --out Co-uvarit.apk unsigned.apk
+          "$tools/apksigner" verify --verbose --print-certs Co-uvarit.apk
+          unzip -tq Co-uvarit.apk
+          sha256sum Co-uvarit.apk > Co-uvarit.apk.sha256
+      - name: Zveřejnit APK
+        working-directory: ${{ runner.temp }}/kitchen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "android-$GITHUB_RUN_NUMBER" Co-uvarit.apk Co-uvarit.apk.sha256 \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
+            --title "Co uvařit pro Android · sestavení $GITHUB_RUN_NUMBER" \
+            --notes "Android 8 a novější s aktuálním Android System WebView. Stáhni soubor Co-uvarit.apk. Klepnutím na čas v postupu odešleš délku časovače do aplikace Hodiny. Dostupnost závisí na podpoře telefonu. Výběr a oblíbené z webu se nepřenášejí."

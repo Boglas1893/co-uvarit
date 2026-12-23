@@ -1,4 +1,4 @@
-const cacheName='co-uvarit-v3'
+const cacheName='co-uvarit-v4'
 const files=['./','./index.html','./style.css','./app.js','./core.js','./recipes.js','./food.js','./art.js','./hero.svg','./manifest.webmanifest','./icon192.png','./icon512.png','./apple.png']
 files.push('./timer.js','./mobil.png')
 self.addEventListener('install',event=>{

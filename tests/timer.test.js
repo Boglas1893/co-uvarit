@@ -24,3 +24,12 @@ test('Zvukový signál naplánuje čtyři série po třech tónech',()=>{
  assert.equal(starts.length,12)
  assert.ok(starts.every((t,i)=>t>=3&&t<stops[i]&&(!i||stops[i-1]<t)))
 })
+import {phoneURL,stepMinutes} from '../timer.js'
+test('Časy u kroků a přímý odkaz do Hodin',()=>{
+ assert.deepEqual(stepMinutes('Peč na 180 °C 20 minut, pak ještě 5 minut.'),[20,5])
+ assert.deepEqual(stepMinutes('Vař 3 až 5 minut. Zchlaď 2 minuty.'),[3,2])
+ assert.deepEqual(stepMinutes('Po 30 sekundách čekej 15 minut.'),[15])
+ assert.equal(phoneURL(8,true),'couvarit://timer/8')
+ assert.equal(phoneURL(8,false),shortcutURL(8))
+ assert.equal(phoneURL(250,true),'')
+})
