@@ -16,3 +16,9 @@ export function match(chosen,base=true){
  const have=new Set([...chosen,...(base?basics:[])])
  return recipes.map(r=>({...r,missing:r.parts.filter(f=>!have.has(f.id))})).sort((a,b)=>a.missing.length-b.missing.length)
 }
+export const defaults={time:0,level:'',vegan:false,noSub:false,avoid:[]}
+export function fits(r,f){
+ return (!f.time||r.time<=f.time)&&(!f.level||r.easy===(f.level==='easy'))&&(!f.vegan||r.vegan)&&(!f.noSub||!r.sub)&&!r.allergens.some(a=>f.avoid.includes(a))
+}
+export const qty=(f,n)=>Number((f.amount*n/2).toFixed(2)).toLocaleString('cs-CZ')+' '+f.unit
+export const findFood=(f,q)=>norm(f.name+' '+f.aliases).includes(norm(q))

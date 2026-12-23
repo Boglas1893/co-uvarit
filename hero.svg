@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 206">
+<defs>
+ <g id="eyes" fill="#183c30" stroke="none"><ellipse cx="-15" cy="-4" rx="3.9" ry="6"/><ellipse cx="15" cy="-4" rx="3.9" ry="6"/><path d="M-7 4q6 10 14 0" fill="none" stroke="#183c30" stroke-width="3"/><g fill="#e24f32" opacity=".52"><ellipse cx="-24" cy="5" rx="7" ry="4"/><ellipse cx="24" cy="5" rx="7" ry="4"/></g></g>
+ <path id="spark" d="M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15" fill="#ffb521" stroke="none"/>
+</defs>
+<ellipse cx="219" cy="182" rx="155" ry="10" fill="#466c35" opacity=".14"/>
+<g stroke="#183c30" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(255 104) rotate(26)">
+<path fill="#4a9952" d="M-9-44C-59-98-10-113-5-67C-12-135 35-130 11-71C45-117 66-77 8-44Z"/>
+<path fill="#ff952e" d="M-45-21C-52-77 52-78 45-19C42 14 20 101 0 102C-18 101-41 19-45-21Z"/>
+<path d="M-41-1l13-3m-6 36 16-4M33 35l-11-3M-18 75l9-3" stroke-width="3"/>
+<use href="#eyes" transform="translate(0 1)"/>
+</g>
+<g transform="translate(135 126) rotate(-12)">
+<path fill="#ff6041" d="M-7-51C-91-85-117 48-23 59Q0 66 23 58C116 49 90-87-7-51Z"/>
+<path fill="#38934e" d="M0-53Q-36-80-41-65L-21-54Q-45-56-51-36Q-25-38-11-42Q-21-32-14-20L5-42L38-27Q37-42 22-49L50-55Q41-72 8-56L13-79L2-82Z"/>
+<path d="M-57-21q-7 6-7 17" stroke="#ffa38a" stroke-width="7" fill="none"/>
+<use href="#eyes" transform="translate(4 13) scale(1.17)"/>
+<path d="M-33 20h9m45 0h9" stroke="#d33829" stroke-width="6"/>
+</g>
+<g transform="translate(317 142) rotate(12)">
+<path fill="#fff3d4" d="M-25-17C-18 1-59 42-1 44C58 43 23 6 24-19Z"/>
+<path fill="#bd7745" d="M-59-5C-70-33-31-69 1-68C37-66 72-26 57-4Q42 8 7-2Q-8-4-25 1Q-54 8-59-5Z"/>
+<path d="M-37-29q7-11 17-13" stroke="#efb87c" stroke-width="7" fill="none"/>
+<use href="#eyes" transform="translate(2 19) scale(.8)"/>
+</g>
+<path d="M46 111l-14-4m21-10L42 86m335 46 12-10m-9 22 17-3M162 26q12 4 15 13" fill="none"/>
+<use href="#spark" x="85" y="39"/><use href="#spark" x="385" y="52"/><use href="#spark" x="228" y="170" transform="translate(70 53) scale(.7)"/>
+</g></svg>

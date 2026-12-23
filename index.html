@@ -1,1 +1,36 @@
-<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Co uvařit</title><h1>Co uvařit</h1><main></main><script type="module" src="app.js"></script></html>
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcfaf5">
+<title>Co uvařit</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<button class="brand" data-act="home"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 20h26v9q0 7-8 7H15q-8 0-8-7Z" fill="#ff7148"/><path d="M4 20h32M3 25h3m28 0h3M10 15q10-6 20 0M20 10V8m-7 0q-3-3 0-5m14 5q-3-3 0-5"/></svg>Co uvařit</button>
+<nav id="nav"></nav><button id="theme" class="icon" data-act="theme" aria-label="Přepnout světlý a tmavý režim"></button>
+</div></header>
+<main class="wrap">
+<div id="home">
+<section class="hero"><div><h1>Co máš doma<span>?</span></h1><p>Vyber suroviny a najdi vegetariánské recepty.</p><button class="primary" data-act="random" id="random">Překvap mě</button></div><img src="./hero.svg" alt=""></section>
+<div class="columns">
+<section class="panel">
+<div class="row"><h2>Suroviny <small id="count"></small></h2><button class="link" data-act="clear" id="clear">Zrušit výběr</button></div>
+<label class="search"><span id="lens"></span><input id="query" type="search" placeholder="Hledat nebo přidat surovinu" aria-label="Hledat nebo přidat surovinu"></label>
+<div class="cats"><div id="groups"></div><button class="icon" data-act="groups" aria-label="Všechny kategorie" id="expand"></button></div>
+<div id="chosen"></div><div id="grid"></div>
+<div class="base"><label><input id="base" type="checkbox"> Sůl, pepř, olej a vodu mám doma</label></div>
+</section>
+<section id="results"></section>
+</div>
+<button id="jump" data-act="jump" class="primary"></button>
+</div>
+<section id="extra" hidden></section>
+<p class="notice">Alergeny jsou orientační. Zkontroluj složení na obalu, zvlášť u náhražek. Vybírej sýry s mikrobiálním nebo rostlinným syřidlem.</p>
+<footer><button class="link" data-act="help">Jak přidat na plochu</button> · <span id="offline"></span></footer>
+</main>
+<dialog id="modal"></dialog><div id="toast" role="status"></div>
+</body></html>

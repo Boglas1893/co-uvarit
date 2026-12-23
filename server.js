@@ -10,4 +10,4 @@ http.createServer(async(req,res)=>{
     res.writeHead(200,{'Content-Type':types[extname(path)]+ '; charset=utf-8','Cache-Control':'no-cache'})
     res.end(data)
   }catch{res.writeHead(404).end()}
-}).listen(4786,'127.0.0.1')
+}).listen(Number(process.argv[2])||4786,'127.0.0.1')
