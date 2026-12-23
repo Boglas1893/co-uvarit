@@ -27,7 +27,7 @@ test('Offline načtení stránek a všech závislostí ze složky GitHub Pages',
  for(const step of ['install','activate']){
  let p;handlers[step]({waitUntil:value=>p=value});await p
  }
- for(const path of ['','app.js','core.js','food.js','recipes.js','art.js','hero.svg','style.css','manifest.webmanifest','apple.png','icon192.png','icon512.png','timer.js','mobil.png']){
+ for(const path of ['','app.js','core.js','food.js','recipes.js','art.js','hero.svg','style.css','manifest.webmanifest','apple.png','icon192.png','icon512.png','timer.js','mobil.png','mobil.html','mobil.js']){
  let p
  handlers.fetch({request:{method:'GET',url:scope+path},respondWith:value=>p=value})
  assert.ok((await p).length>0,path)

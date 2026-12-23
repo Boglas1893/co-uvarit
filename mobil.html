@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co uvařit v telefonu</title>
+<link rel="icon" href="./icon192.png">
+<link rel="stylesheet" href="./style.css">
+<style>
+body{padding:24px 0}
+main{width:min(94%,540px);margin:auto}
+.intro{background:var(--hero);padding:20px;text-align:center;border-radius:22px}
+.intro img{width:160px;display:block;margin:auto}
+h1{font-size:clamp(25px,6.6vw,36px);margin:6px auto 16px}
+section{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:22px;margin-top:16px}
+a{color:inherit}
+.primary{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:54px;font-weight:700;font-size:18px}
+p{margin:12px 0}
+.summary{text-align:center;font-size:15px;margin-top:22px}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:650}
+.primary,button{width:100%;margin:12px 0}
+input{width:100%;margin:6px 0}
+.tools{color:var(--ink);font-weight:700;display:block;padding:10px 0}
+#settings{scroll-margin:10px}
+#settings h2{margin-bottom:14px}
+#settings li{margin:12px 0}
+#settings ol{padding-left:24px}
+#message{color:var(--accent)}
+.intro p{margin-bottom:0}
+small{display:block;color:var(--muted);background:none;line-height:1.55;padding:0;font-size:15px;font-weight:400;margin:12px 0 0}
+</style>
+</head>
+<body>
+<main>
+<div class="intro">
+<img src="./hero.svg" alt="">
+<h1>Co uvařit v telefonu</h1>
+<a class="primary" href="./">Otevřít recepty</a>
+<p>Vařit můžeš hned. Časovač přímo v receptu používej s rozsvícenou obrazovkou.</p>
+</div>
+<section id="iphone">
+<h2>iPhone</h2>
+<p>Otevři <a href="./">recepty v Safari</a>. Klepni na <b>Sdílet → Přidat na plochu → Přidat</b>. Pokud vidíš „Otevřít jako webovou aplikaci“, zapni ji.</p>
+<h3>Minutka při zamčení</h3>
+<div id="invite" hidden>
+<p>Pokud odkaz poslal někdo, komu věříš, zkontroluj, že zkratka jen spouští minutku.</p>
+<a class="primary" id="icloud" rel="noreferrer">Přidat minutku z iCloudu</a>
+<p>Na iPhonu potvrď <b>Přidat zkratku</b>. Pak v receptu jednou zaškrtni <b>Mám zkratku „Co uvařit minutka“</b>. Příště stačí klepnout na čas.</p>
+</div>
+<p id="manual">Pro zvonění při zamčeném telefonu použij Hodiny. Když dostaneš rodinný odkaz s minutkou, můžeš ji přidat přímo z něj.</p>
+</section>
+<section id="android">
+<h2>Android</h2>
+<p>Chceš spouštět Hodiny klepnutím na čas v receptu? Stáhni si aplikaci přímo do telefonu.</p>
+<a class="primary" href="https://github.com/Boglas1893/co-uvarit/releases/latest/download/Co-uvarit.apk">Stáhnout pro Android</a>
+<p>Otevři stažený soubor <b>Co-uvarit.apk</b> a klepni na <b>Instalovat</b>.</p>
+<small>Soubor je z GitHubu, mimo obchod Google Play. Pokud instalaci nechceš povolit, použij web. Oblíbené a výběr surovin z webu se do APK nepřenášejí.</small>
+</section>
+<p class="summary">Web je připravený i bez internetu, jakmile se pod recepty objeví „Připraveno offline“.</p>
+<a href="#pripravit" class="summary tools" id="prepare">Připravit odkaz pro rodinu</a>
+<section id="settings" hidden>
+<h2>Odkaz pro rodinu</h2>
+<p>Ty vytvoříš minutku jednou. Rodina si ji pak jen přidá.</p>
+<details open id="guide">
+<summary>1. Vytvoř minutku na svém iPhonu</summary>
+<ol>
+<li>Nejdřív si zkopíruj název <b>Co uvařit minutka</b>.<button class="outline" id="copyName">Kopírovat název</button></li>
+<li><a href="shortcuts://create-shortcut">Otevři novou zkratku</a>. Když se neotevře, přejdi do aplikace Zkratky a klepni na <b>+</b>.</li>
+<li>Vyhledej „minutka“ nebo „časovač“ a přidej akci Hodin pro spuštění minutky.</li>
+<li>Podrž počet minut a vyber <b>Vstup zkratky</b>. Jednotku nech v minutách.</li>
+<li>Zkratku přejmenuj na <b>Co uvařit minutka</b> a ulož.</li>
+</ol>
+<a id="trial" class="tools">Vyzkoušet na 1 minutu</a>
+</details>
+<h3>2. Zkopíruj odkaz z iCloudu</h3>
+<p>Ve Zkratkách klepni na tři tečky u minutky. Zvol <b>Sdílet → Kopírovat odkaz na iCloudu</b> a potvrď. Vrať se sem.</p>
+<label for="address">Sem vlož odkaz na zkratku</label>
+<input id="address" type="url" autocomplete="off" spellcheck="false" placeholder="https://www.icloud.com/shortcuts/…">
+<p role="status" id="message"></p>
+<div id="generated" hidden>
+<h3>3. Pošli rodině tento odkaz</h3>
+<input id="result" aria-label="Odkaz pro rodinu" readonly>
+<button id="copyLink" class="primary">Kopírovat rodinný odkaz</button>
+<button id="share" class="outline">Sdílet odkaz</button>
+<small>Odkaz obsahuje i adresu minutky. Každý, kdo odkaz dostane, může zkratku otevřít. Před odesláním vyzkoušej minutku na svém telefonu.</small>
+</div>
+<a href="./mobil.html" class="tools">Zpět na výběr telefonu</a>
+</section>
+</main>
+<script type="module" src="./mobil.js"></script>
+</body>
+</html>

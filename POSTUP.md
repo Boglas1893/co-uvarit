@@ -27,3 +27,6 @@ Krok 7 – odkazy na časy v receptech, Zkratky pro iPhone, offline verze pro An
 - Web https://boglas1893.github.io/co-uvarit/ ověřen po opětovném načtení, všech 15 veřejných souborů odpovídá. Zkontrolovány filtry Omáčky a Náročné dohromady (10 výsledků), spuštění 35 minut z postupu svíčkové a ukončení časovače.
 - Na iPhonu se jednou vytváří zkratka Co uvařit minutka. Skutečné předání časů do Hodin, zvonění při zamčení a instalace na telefonech zůstávají neověřené.
 Krok 9 – připraven zdroj iOS zkratky v ios/Minutka.plist. Jedna akce, převod vstupu na počet minut. XML a 15 testů prošlo. Soubor plist je pouze zdroj, import do iPhonu vyžaduje podpis. Android APK vrací stav 200.
+
+Krok 10 – stránka mobil.html#pripravit pomůže majiteli vytvořit zkratku na iPhonu a vygenerovat odkaz pro rodinu. Na přání uživatele se ke zpracování zkratky nepoužívá externí podpisová služba. Web nepřenáší vložený odkaz na vlastní server. Bez potvrzené zkratky na iPhonu běží minutka v aplikaci. Android APK zůstává stejné.
+Ověřeno 17/17 testů, mobilní náhled, lokální test se zkušebním ID a zobrazení odkazu pro příjemce. Skutečný iCloud odkaz vytvoří majitel v iPhonu, import a zvonění na telefonu nebyly ověřeny.

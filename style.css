@@ -174,3 +174,5 @@ body:has(#running:not([hidden])) .panel{top:52px}
 .clock .phoneBtn{margin:12px 0 0;padding:12px;width:100%;color:white}
 .setup{margin:12px 0;padding:12px;background:var(--mint);border-radius:16px}
 .setup summary{cursor:pointer;font-weight:650}
+.setup label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:650}
+.setup summary,.setup .tools{display:block;color:var(--ink);padding:10px 0}

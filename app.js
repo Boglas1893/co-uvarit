@@ -113,10 +113,11 @@ function portions(){
  $('portions').textContent=servings
  $('ingredients').innerHTML=current.parts.map(f=>`<li class="${current.missing.includes(f)?'lack':''}">${f.name}<strong>${qty(f,servings)}</strong></li>`).join('')
 }
+const useClock=()=>native||(iphone&&s.shortcutReady===true)
 function stepText(t){
  const links=stepMinutes(t).map(n=>{
   const label=icon('time')+n+' min'
-  if(native||iphone)return `<a class="stepTime" href="${phoneURL(n,native)}" aria-label="Spustit v Hodinách na ${n} min">${label}</a>`
+  if(useClock())return `<a class="stepTime" href="${phoneURL(n,native)}" aria-label="Spustit v Hodinách na ${n} min">${label}</a>`
   return btn('step:'+n,label,'stepTime','aria-label="Spustit tady na '+n+' min"')
  })
  return '<li>'+t+(links.length?'<div class="times">'+links.join('')+'</div>':'')+'</li>'
@@ -128,29 +129,42 @@ function detail(r){
  <ul id="ingredients"></ul>
  ${r.missing.length?btn('add',icon('bag')+'Na nákup přidat chybějící ('+r.missing.length+')','outline wide'):'Vše máš doma.'}
  <h3>Postup</h3>
- ${iphone?'<details class="setup"><summary>iPhone · nastavit Hodiny jednou</summary><ol><li>Otevři Zkratky a klepni na +.</li><li>Přidej akci pro spuštění časovače v Hodinách. Podrž počet minut a vyber proměnnou <b>Vstup zkratky</b>. Jednotku nech v minutách.</li><li>Pojmenuj zkratku přesně <b>'+shortcutName+'</b> a ulož ji.</li><li>Vrať se k receptu a klepni na čas u kroku. Případné otevření Zkratek potvrď.</li></ol></details>':''}
- <p class="notice">${native||iphone?'Klepni na čas u kroku pro spuštění v Hodinách'+(iphone?' přes nastavenou zkratku':'')+'. Před zamčením ověř, že odpočet běží.':'Klepnutím na čas spustíš odpočet v této aplikaci.'}</p>
- <ol>${r.steps.map(stepText).join('')}</ol>
+ ${iphone?`<div class="setup">
+ <label><input id="shortcutReady" type="checkbox" ${useClock()?'checked':''}> Mám zkratku „${shortcutName}“</label>
+ <details><summary>Jak připojit Hodiny</summary>
+ <p>Pokud už máš zkratku, zaškrtni políčko výše. Jinak ho nech prázdné a používej minutku přímo v receptu.</p>
+ <a class="tools" href="./mobil.html#pripravit">Nastavit minutku a sdílet s rodinou</a>
+ </details></div>`:''}
+ <p class="notice" id="stepHint"></p>
+ <ol id="stepList"></ol>
  <section class="clock"><h3>Časovač</h3>
  <div class="timer"><label>Minuty <input id="minutes" inputmode="numeric" type="number" min="1" max="240" value="${timer?.minutes||stepMinutes(r.steps.join(' '))[0]||5}"></label>${btn('timer','Spustit tady','outline')}</div>
  ${native||iphone?'<a id="shortcut" class="phoneBtn primary">Spustit v Hodinách</a>':''}
  <p id="clockInfo" class="notice"></p>
  <details><summary>Chci zamknout telefon</summary>
- ${native||iphone?'<p>Použij „Spustit v Hodinách“. Pokud se odpočet nespustí, postupuj ručně.</p>':'<p>Na Androidu umí <a href="'+apk+'">verze APK</a> spustit Hodiny klepnutím na čas. Na iPhonu nejdřív nastav zkratku v receptu.</p>'}
+ ${native||iphone?'<p>Pokud máš aktivní propojení, použij „Spustit v Hodinách“. Jinak postupuj ručně.</p>':'<p>Na Androidu umí <a href="'+apk+'">verze APK</a> spustit Hodiny klepnutím na čas. Na iPhonu nejdřív nastav zkratku v receptu.</p>'}
  <p>Otevři v telefonu <b>Hodiny</b>, nastav časovač na <b id="phoneTime"></b>, vyber zvuk a spusť ho. Před zamčením ověř, že běží.</p>
  <p class="notice">Odpočet v Hodinách musíš spustit zvlášť. Tlačítko „Spustit tady“ ho nezapíná.</p>
  </details></section>
  <h3>Čím nahradit</h3><p>${r.swap}</p>
  <p class="notice">Orientační alergeny – ${r.allergens.join(', ')||'žádné uvedené'}. Zkontroluj složení na obalu i u záměn. ${r.sub?'U rostlinných náhražek dodrž návod výrobce. ':''}${r.parts.some(f=>['che','feta','moz'].includes(f.id))?'Vyber sýr s mikrobiálním nebo rostlinným syřidlem.':''}</p>`)
  $('minutes').oninput=phoneTime
- portions();phoneTime();tick()
+ if($('shortcutReady'))$('shortcutReady').onchange=e=>{
+  s.shortcutReady=e.target.checked;save();renderSteps()
+ }
+ portions();renderSteps();tick()
+}
+function renderSteps(){
+ $('stepHint').textContent=useClock()?'Klepni na čas u kroku pro spuštění v Hodinách. Před zamčením ověř, že odpočet běží.':'Klepnutím na čas spustíš minutku tady. Nech obrazovku rozsvícenou.'
+ $('stepList').innerHTML=current.steps.map(stepText).join('')
+ phoneTime()
 }
 function phoneTime(){
  const n=+$('minutes').value
  $('phoneTime').textContent=validMinutes(n)?n+' min':'1 až 240 minut'
  const link=$('shortcut')
  if(!link)return
- link.hidden=!validMinutes(n)
+ link.hidden=!useClock()||!validMinutes(n)
  if(!link.hidden)link.href=phoneURL(n,native)
 }
 function setTimer(value){
@@ -258,7 +272,7 @@ document.addEventListener('click',e=>{
   tick();break
  case 'del':s.list.splice(+k,1);render();break
  case 'clean':s.list=s.list.filter(i=>!i.done);render();break
- case 'help':openModal('Přidání na plochu','<img class="qr" src="./mobil.png" alt="QR kód pro otevření Co uvařit v telefonu"><p><b>iPhone</b> – V Safari klepni na Sdílet → Přidat na plochu. Pokud vidíš volbu Otevřít jako webovou aplikaci, zapni ji a klepni na Přidat.</p><p><b>Android</b> – V Chromu otevři ⋮ → Přidat na plochu → Instalovat.</p><p>Otevři novou ikonu a počkej na zprávu „Připraveno offline“. Data zůstávají v tomto zařízení. Vymazáním dat webu o ně přijdeš.</p>');break
+ case 'help':openModal('Přidání na plochu','<img class="qr" src="./mobil.png" alt="QR kód pro otevření Co uvařit v telefonu"><a class="phoneBtn primary" href="./mobil.html">Přidat do telefonu</a><p><b>iPhone</b> – V Safari klepni na Sdílet → Přidat na plochu. Pokud vidíš volbu Otevřít jako webovou aplikaci, zapni ji a klepni na Přidat.</p><p><b>Android</b> – V Chromu otevři ⋮ → Přidat na plochu → Instalovat.</p><p>Otevři novou ikonu a počkej na zprávu „Připraveno offline“. Data zůstávají v tomto zařízení. Vymazáním dat webu o ně přijdeš.</p>');break
  }
  save()
 })

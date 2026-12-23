@@ -16,5 +16,5 @@ test('Android přijímá čas po klepnutí a předává sekundy do Hodin',()=>{
 test('Android obsahuje všechny místní moduly a podklady',()=>{
  const build=read('android/build.sh','utf8')
  const files=read('sw.js','utf8').matchAll(/'\.\/([a-z0-9]+\.[a-z]+)'/g)
- for(const [,name] of files)assert.ok(build.includes(name),name)
+ for(const [,name] of files)if(!['mobil.html','mobil.js'].includes(name))assert.ok(build.includes(name),name)
 })
