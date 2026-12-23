@@ -5,3 +5,10 @@ Kontrola kroku 1 – 3 ze 3 testů prošly.
 Krok 2 – funkce a vzhled hotové. 6/6 testů, kontrola ve vestavěném prohlížeči na počítači i při šířce 390 px, tmavý režim a detail receptu. Náhled funguje přes node server.js 4789. Další krok – 50 receptů.
 Krok 3 – šest testů prošlo. 60 receptů, 56 do 40 minut, 21 s náhražkami, 31 veganských při použití veganských výrobků. Další krok – offline a ikony.
 Krok 4 – 8/8 testů. Ověřeno ve vestavěném prohlížeči po vypnutí serveru, funguje načtení 60 receptů a paměť výběru. Ověřen nákup 270 g těstovin pro 3 porce. Při změnách souborů zvyš verzi cache v sw.js. Zbývá GitHub Pages a kontrola webu.
+
+## Krok 5 – hotovo
+- Web https://boglas1893.github.io/co-uvarit/ je veřejný, GitHub Pages běží z kořene větve main.
+- Zdrojové soubory https://github.com/Boglas1893/co-uvarit
+- Ověřeno 13/13 veřejných souborů proti místní verzi, npm test 8/8. Veřejný web ve vestavěném prohlížeči zobrazil 60 receptů a zprávu „Připraveno offline“. Vyzkoušena kombinace tří filtrů.
+- Instalaci na fyzickém iPhonu a Androidu ani zvuk časovače na pozadí jsem neověřil. Po přidání na plochu otevři aplikaci poprvé online a vyčkej na „Připraveno offline“.
+- Další úpravy – zachovat pořadí existujících receptů kvůli oblíbeným, nové přidávat na konec. Před nasazením změnit verzi v sw.js, spustit npm test a po schválení zveřejnění odeslat přes git push.
