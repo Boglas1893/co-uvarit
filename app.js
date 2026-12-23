@@ -197,3 +197,9 @@ function jump(){
 }
 window.addEventListener('scroll',jump,{passive:true})
 new ResizeObserver(jump).observe($('home'))
+if('serviceWorker' in navigator){
+ $('offline').textContent='Příprava offline…'
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
+ .then(()=>$('offline').textContent='Připraveno offline')
+ .catch(()=>$('offline').textContent='Offline režim není dostupný')
+}else $('offline').textContent='Offline režim není dostupný'

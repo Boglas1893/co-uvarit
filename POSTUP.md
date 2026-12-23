@@ -4,3 +4,4 @@
 Kontrola kroku 1 – 3 ze 3 testů prošly.
 Krok 2 – funkce a vzhled hotové. 6/6 testů, kontrola ve vestavěném prohlížeči na počítači i při šířce 390 px, tmavý režim a detail receptu. Náhled funguje přes node server.js 4789. Další krok – 50 receptů.
 Krok 3 – šest testů prošlo. 60 receptů, 56 do 40 minut, 21 s náhražkami, 31 veganských při použití veganských výrobků. Další krok – offline a ikony.
+Krok 4 – 8/8 testů. Ověřeno ve vestavěném prohlížeči po vypnutí serveru, funguje načtení 60 receptů a paměť výběru. Ověřen nákup 270 g těstovin pro 3 porce. Při změnách souborů zvyš verzi cache v sw.js. Zbývá GitHub Pages a kontrola webu.
