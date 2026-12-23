@@ -34,3 +34,4 @@ Krok 11 – samostatné místní QR kódy pro iPhone (mobil.html#iphone bez osob
 
 Krok 12 – 30 nových večeří v dinners.js, celkem 105 jídel. Nový výběr Večeře kombinuje suroviny a ostatní filtry, bez výběru řadí podle času. Z novinek je 24 do 30 minut, 13 veganských a 10 s náhražkami. Původní čísla receptů zůstala zachována. Další recepty přidávat na konec, neměnit pořadí ani délku původní sady v recipes.js kvůli oblíbeným.
 Kontrola 20/20 testů, ruční vizuální kontrola náhledu v Edge při šířce 375 px. Vestavěný prohlížeč nebyl dostupný. Změny pro offline v6, Android 1.1 (2). Schváleno vydání webu i APK včetně dříve připravených QR kódů.
+Krok 13 – nasazeno z 3a4255f. Obě úlohy GitHub Actions uspěly, vydání android-2. Ověřena shoda 18 veřejných souborů webu v6 a dat ve staženém APK včetně kontrolního součtu. Instalace na skutečných telefonech neověřena. Odkazy a QR kódy beze změny.
