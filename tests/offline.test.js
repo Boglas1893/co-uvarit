@@ -14,11 +14,16 @@ test('Instalace na plochu a rozměry ikon',()=>{
 test('Offline načtení stránek a všech závislostí ze složky GitHub Pages',async()=>{
  const handlers={},store=new Map(),scope='https://example.org/co-uvarit/'
  const cache={
- addAll:files=>files.forEach(f=>store.set(new URL(f,scope).href,read(f==='./'?'index.html':f))),
- match:req=>store.get(req.url)
+ addAll:files=>files.forEach(req=>{
+  assert.equal(req.cache,'reload')
+  const url=new URL(req.url)
+  assert.ok(url.searchParams.has('build'))
+  store.set(url.pathname,read(url.pathname.slice('/co-uvarit/'.length)||'index.html'))
+ }),
+ match:(req,opts)=>{assert.ok(opts.ignoreSearch);return store.get(new URL(req.url).pathname)}
  }
- const self={registration:{scope},clients:{claim(){}},addEventListener:(k,fn)=>handlers[k]=fn}
- vm.runInNewContext(read('sw.js','utf8'),{self,caches:{open:async()=>cache,keys:async()=>[]},fetch:()=>assert.fail('Pokus o síťové spojení')})
+ const self={registration:{scope},skipWaiting(){},clients:{claim(){}},addEventListener:(k,fn)=>handlers[k]=fn}
+ vm.runInNewContext(read('sw.js','utf8'),{self,URL,Request,caches:{open:async()=>cache,keys:async()=>[]},fetch:()=>assert.fail('Pokus o síťové spojení')})
  for(const step of ['install','activate']){
  let p;handlers[step]({waitUntil:value=>p=value});await p
  }

@@ -17,3 +17,4 @@ Krok 4 – 8/8 testů. Ověřeno ve vestavěném prohlížeči po vypnutí serve
 - Odpočet podle času dokončení, možnost znovu povolit zvuk po načtení, signál po třech tónech, žádost o rozsvícenou obrazovku a zobrazení stavu mimo recept. Po zamčení web může usnout. Pro zvonění je potřeba spustit systémové Hodiny. Na iPhonu lze předat počet minut vlastní zkratce Co uvařit minutka.
 - Přidán mobil.png s QR kódem pro veřejnou adresu a návod k instalaci. U existující instalace zavři všechna okna aplikace po načtení aktualizace a otevři ji znovu.
 - 11/11 testů. Ve vestavěném prohlížeči byl ověřen konec minutového odpočtu i po zavření detailu receptu. Skutečné zvonění na telefonech, spuštění zkratky a instalace na fyzických zařízeních nejsou ověřené.
+Oprava aktualizací – cache v3 načítá soubory pod verzovanou adresou a obchází starou HTTP paměť. Test na obnovu offline dat prošel spolu s ostatními (11/11).
