@@ -26,3 +26,4 @@ Krok 7 – odkazy na časy v receptech, Zkratky pro iPhone, offline verze pro An
 - Android https://github.com/Boglas1893/co-uvarit/releases/latest/download/Co-uvarit.apk (Android 8+ s aktuálním WebView). Samostatné úložiště, bez přenosu dat z webu. Pro nové vydání zvýšit versionCode v android/AndroidManifest.xml. Pouhé změny na webu stávající APK neaktualizují.
 - Web https://boglas1893.github.io/co-uvarit/ ověřen po opětovném načtení, všech 15 veřejných souborů odpovídá. Zkontrolovány filtry Omáčky a Náročné dohromady (10 výsledků), spuštění 35 minut z postupu svíčkové a ukončení časovače.
 - Na iPhonu se jednou vytváří zkratka Co uvařit minutka. Skutečné předání časů do Hodin, zvonění při zamčení a instalace na telefonech zůstávají neověřené.
+Krok 9 – připraven zdroj iOS zkratky v ios/Minutka.plist. Jedna akce, převod vstupu na počet minut. XML a 15 testů prošlo. Soubor plist je pouze zdroj, import do iPhonu vyžaduje podpis. Android APK vrací stav 200.
