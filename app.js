@@ -1,12 +1,14 @@
 import {foods,groups,basics} from './food.js'
 import {match,recipes,norm,defaults,qty,findFood,fits} from './core.js'
 import {plate,icon} from './art.js'
+import {duration,remaining,ring,shortcutName,shortcutURL,validMinutes} from './timer.js'
 const $=id=>document.getElementById(id)
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const state={chosen:[],custom:[],fav:[],list:[],base:true,theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
 try{Object.assign(state,JSON.parse(localStorage.getItem('kitchen1')))}catch{}
 const s=state
-let page='home',group=-1,filter={...defaults},timerEnd=0,current,servings=2,toastId
+let page='home',group=-1,filter={...defaults},current,servings=2,toastId
+let timer=s.timer||null,audio,wakeLock,interval
 const modal=$('modal')
 function toast(msg){
  clearTimeout(toastId)
@@ -115,26 +117,77 @@ function detail(r){
  <ul id="ingredients"></ul>
  ${r.missing.length?btn('add',icon('bag')+'Na nákup přidat chybějící ('+r.missing.length+')','outline wide'):'Vše máš doma.'}
  <h3>Postup</h3><ol>${r.steps.map(t=>'<li>'+t+'</li>').join('')}</ol>
- <div class="timer"><label>Minuty <input id="minutes" type="number" min="1" max="240" value="${r.steps.join(' ').match(/(\d+) minut/)?.[1]||5}"></label>${btn('timer','','outline')}</div>
- <p class="notice">Časovač sleduj v otevřené aplikaci. Na pozadí se může opozdit.</p>
+ <section class="clock"><h3>Časovač</h3>
+ <div class="timer"><label>Minuty <input id="minutes" inputmode="numeric" type="number" min="1" max="240" value="${timer?.minutes||r.steps.join(' ').match(/(\d+) minut/)?.[1]||5}"></label>${btn('timer','Spustit tady','outline')}</div>
+ <p id="clockInfo" class="notice"></p>
+ <details><summary>Chci zamknout telefon</summary>
+ <p>Otevři v telefonu <b>Hodiny</b>, nastav časovač na <b id="phoneTime"></b>, vyber zvuk a spusť ho. Před zamčením ověř, že běží.</p>
+ <p class="notice">Odpočet v Hodinách musíš spustit zvlášť. Tlačítko „Spustit tady“ ho nezapíná.</p>
+ <details><summary>iPhone se Zkratkami</summary>
+ <p>Volitelně si v aplikaci Zkratky vytvoř zkratku <b>${shortcutName}</b>. Přidej akci pro spuštění časovače. Jako počet minut vyber proměnnou <b>Vstup zkratky</b>.</p>
+ <a id="shortcut">Spustit přes Zkratky</a><p class="notice">Odkaz předá počet minut tvé zkratce. Pokud se neotevře, použij Hodiny ručně.</p></details>
+ </details></section>
  <h3>Čím nahradit</h3><p>${r.swap}</p>
  <p class="notice">Orientační alergeny – ${r.allergens.join(', ')||'žádné uvedené'}. Zkontroluj složení na obalu i u záměn. ${r.sub?'U rostlinných náhražek dodrž návod výrobce. ':''}${r.parts.some(f=>['che','feta','moz'].includes(f.id))?'Vyber sýr s mikrobiálním nebo rostlinným syřidlem.':''}</p>`)
- portions();tick()
+ $('minutes').oninput=phoneTime
+ portions();phoneTime();tick()
+}
+function phoneTime(){
+ const n=+$('minutes').value
+ $('phoneTime').textContent=validMinutes(n)?n+' min':'1 až 240 minut'
+ const link=$('shortcut')
+ link.hidden=!validMinutes(n)
+ if(!link.hidden)link.href=shortcutURL(n)
+}
+function setTimer(value){
+ timer=value
+ s.timer=value
+ save()
+ clearInterval(interval)
+ if(value)interval=setInterval(tick,500)
+ else if(wakeLock)wakeLock.release().catch(()=>{})
+}
+async function keepAwake(){
+ if(!timer||document.hidden||!navigator.wakeLock||wakeLock&&!wakeLock.released)return
+ try{
+  const lock=await navigator.wakeLock.request('screen')
+  if(!timer)await lock.release()
+  else wakeLock=lock
+ }catch{/* Úsporný režim může požadavek odmítnout. */}
 }
 function tick(){
- const secs=Math.max(0,Math.ceil((timerEnd-Date.now())/1000))
- if(timerEnd&&!secs){
-  timerEnd=0;toast('Čas vypršel!')
-  if(audio){const o=audio.createOscillator(),g=audio.createGain();g.gain.value=.12;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.8)}
+ const secs=timer?remaining(timer.end,Date.now()):0
+ if(timer&&!secs){
+  const title=recipes[timer.recipe].name
+  setTimer(null)
+  $('running').textContent='Čas vypršel · '+title+' ×'
+  $('running').hidden=false
+  toast('Čas vypršel! '+title)
+  if(audio?.state==='running')ring(audio)
+ }else if(timer){
+  $('running').hidden=false
+  $('running').textContent='⏱ '+duration(secs)+' · '+(audio?.state==='running'?recipes[timer.recipe].name:'Klepni pro zapnutí zvuku')
  }
  if($('minutes')){
  $('minutes').disabled=!!secs
- document.querySelector('[data-act=timer]').textContent=secs?'Stop '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0'):'Spustit časovač'
+ document.querySelector('[data-act=timer]').textContent=secs?'Stop '+duration(secs):'Spustit tady'
+ $('clockInfo').textContent=(secs?recipes[timer.recipe].name+' · '+(audio?.state==='running'?'':'Zvuk není aktivní. '):'')+
+ (secs&&wakeLock&&!wakeLock.released?'Displej držím rozsvícený. ':'')+
+ 'Zvuk funguje jen v otevřené aplikaci. Po zamčení se může opozdit nebo nezaznít.'
  }
 }
-let audio
-setInterval(tick,500)
+function enableAudio(){
+ try{
+  audio??=new AudioContext()
+  audio.resume().catch(()=>toast('Zvuk se nepodařilo zapnout.'))
+ }catch{toast('Zvuk není dostupný.')}
+}
+if(timer){setTimer(timer);tick();keepAwake()}
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){tick();keepAwake()}
+})
 document.addEventListener('click',e=>{
+ if(timer&&audio?.state!=='running')enableAudio()
  const action=e.target.closest('button')?.dataset.act
  if(!action)return
  const [a,k]=action.split(':')
@@ -169,18 +222,23 @@ document.addEventListener('click',e=>{
  case 'fav':toggle(s.fav,+k);render();if(modal.open)$('fav').innerHTML=heart(+k);break
  case 'minus':case 'plus':servings=Math.max(1,Math.min(20,servings+(a==='plus'?1:-1)));portions();break
  case 'add':add(current.missing.map(f=>f.name+' – '+qty(f,servings)));toast('Přidáno na nákupní seznam');if(page==='bag')render();break
+ case 'running':
+  if(timer)detail(matches().find(r=>r.id===timer.recipe))
+  else $('running').hidden=true
+  break
  case 'timer':
-  if(timerEnd)timerEnd=0
+  if(timer){setTimer(null);$('running').hidden=true}
   else{
    const n=+$('minutes').value
-   if(!Number.isInteger(n)||n<1||n>240)return toast('Zadej 1 až 240 minut.')
-   timerEnd=Date.now()+n*60000
-   try{audio??=new AudioContext();audio.resume()}catch{}
+   if(!validMinutes(n))return toast('Zadej 1 až 240 minut.')
+   setTimer({end:Date.now()+n*60000,minutes:n,recipe:current.id})
+   keepAwake()
+   enableAudio()
   }
   tick();break
  case 'del':s.list.splice(+k,1);render();break
  case 'clean':s.list=s.list.filter(i=>!i.done);render();break
- case 'help':openModal('Přidání na plochu','<p><b>iPhone</b> – V Safari klepni na Sdílet a vyber Přidat na plochu.</p><p><b>Android</b> – V Chromu otevři nabídku ⋮ a zvol Přidat na plochu nebo Instalovat aplikaci.</p><p>Po prvním otevření počkej na zprávu „Připraveno offline“. Data se ukládají jen v tomto prohlížeči. Vymazáním dat webu o ně přijdeš.</p>');break
+ case 'help':openModal('Přidání na plochu','<img class="qr" src="./mobil.png" alt="QR kód pro otevření Co uvařit v telefonu"><p><b>iPhone</b> – V Safari klepni na Sdílet → Přidat na plochu. Pokud vidíš volbu Otevřít jako webovou aplikaci, zapni ji a klepni na Přidat.</p><p><b>Android</b> – V Chromu otevři ⋮ → Přidat na plochu → Instalovat.</p><p>Otevři novou ikonu a počkej na zprávu „Připraveno offline“. Data zůstávají v tomto zařízení. Vymazáním dat webu o ně přijdeš.</p>');break
  }
  save()
 })

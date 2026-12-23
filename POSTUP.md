@@ -12,3 +12,8 @@ Krok 4 – 8/8 testů. Ověřeno ve vestavěném prohlížeči po vypnutí serve
 - Ověřeno 13/13 veřejných souborů proti místní verzi, npm test 8/8. Veřejný web ve vestavěném prohlížeči zobrazil 60 receptů a zprávu „Připraveno offline“. Vyzkoušena kombinace tří filtrů.
 - Instalaci na fyzickém iPhonu a Androidu ani zvuk časovače na pozadí jsem neověřil. Po přidání na plochu otevři aplikaci poprvé online a vyčkej na „Připraveno offline“.
 - Další úpravy – zachovat pořadí existujících receptů kvůli oblíbeným, nové přidávat na konec. Před nasazením změnit verzi v sw.js, spustit npm test a po schválení zveřejnění odeslat přes git push.
+
+## Časovač a instalace – verze 2
+- Odpočet podle času dokončení, možnost znovu povolit zvuk po načtení, signál po třech tónech, žádost o rozsvícenou obrazovku a zobrazení stavu mimo recept. Po zamčení web může usnout. Pro zvonění je potřeba spustit systémové Hodiny. Na iPhonu lze předat počet minut vlastní zkratce Co uvařit minutka.
+- Přidán mobil.png s QR kódem pro veřejnou adresu a návod k instalaci. U existující instalace zavři všechna okna aplikace po načtení aktualizace a otevři ji znovu.
+- 11/11 testů. Ve vestavěném prohlížeči byl ověřen konec minutového odpočtu i po zavření detailu receptu. Skutečné zvonění na telefonech, spuštění zkratky a instalace na fyzických zařízeních nejsou ověřené.

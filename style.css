@@ -156,3 +156,14 @@ article{padding:8px}
 #query{font-size:16px}
 #query::placeholder{font-size:14px}
 }
+
+.clock{padding:14px;background:var(--soft);border-radius:16px}
+.clock h3{margin-top:0}
+.clock summary,.clock a{cursor:pointer;color:var(--accent);font-weight:650;padding:8px 0}
+.clock details{border-top:1px solid var(--line)}
+.clock input[type=number]{background:var(--paper)}
+.clock .timer{flex-wrap:wrap}
+#running{position:sticky;top:0;width:100%;padding:6px;z-index:5;border-radius:0;background:var(--green);color:white}
+body:has(#running:not([hidden])) .panel{top:52px}
+.qr{width:192px;max-width:100%;margin:auto;display:block}
+@media(max-width:790px){.qr{display:none}}
